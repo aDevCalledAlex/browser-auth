@@ -1,0 +1,40 @@
+{
+	"name": "browser-auth",
+	"private": false,
+	"version": "0.2.0",
+	"description": "Verified reusable browser identities for authenticated automation",
+	"type": "module",
+	"bin": {
+		"browser-auth": "./dist/cli.mjs"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"import": "./dist/index.mjs"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"prepare": "pnpm exec tsdown src/index.ts src/cli.ts --format esm --dts --clean --sourcemap"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"dependencies": {
+		"playwright": "catalog:"
+	},
+	"devDependencies": {
+		"@eslint/js": "catalog:",
+		"@types/node": "catalog:",
+		"eslint": "catalog:",
+		"globals": "catalog:",
+		"tsx": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"typescript-eslint": "catalog:",
+		"vitest": "catalog:"
+	}
+}

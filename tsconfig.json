@@ -1,0 +1,10 @@
+{
+  "extends": "../../config/typescript/environments/tsconfig.node-app.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "noEmit": true,
+    "noPropertyAccessFromIndexSignature": false,
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["src", "test"]
+}

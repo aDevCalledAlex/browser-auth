@@ -1,0 +1,22 @@
+tasks:
+  check:
+    cmds:
+      - pnpm exec eslint eslint.config.mjs src test
+      - pnpm exec tsc --noEmit
+      - pnpm exec vitest run --exclude '**/.venv/**'
+      - pnpm exec tsdown src/index.ts src/cli.ts --format esm --dts --clean --sourcemap
+      - uv run --project python ruff format --check python
+      - uv run --project python ruff check python
+      - uv run --project python pytest python/tests
+    method: timestamp
+    sources:
+      - Taskfile.checks.yaml
+      - ../../pnpm-lock.yaml
+      - '*.{json,mjs}'
+      - src/**/*
+      - test/**/*
+      - python/pyproject.toml
+      - python/uv.lock
+      - python/src/**/*
+      - python/tests/**/*
+version: '3'

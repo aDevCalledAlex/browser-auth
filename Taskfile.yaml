@@ -1,0 +1,22 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  build:
+    desc: Build the package
+    cmds:
+      - pnpm exec tsdown src/index.ts src/cli.ts --format esm --dts --clean --sourcemap
+
+  test:
+    desc: Run unit tests
+    cmds:
+      - pnpm exec vitest run --exclude '**/.venv/**' {{.CLI_ARGS}}
+
+  typecheck:
+    desc: Typecheck
+    cmds:
+      - pnpm exec tsc --noEmit
